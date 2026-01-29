@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Profile</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: white;
+  min-height: 100vh;
+  background: url("https://uploads.onecompiler.io/44byka47g/44c2x5mw7/IMG_5136.jpeg") center center / cover no-repeat fixed;
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+/* Dark overlay for readability */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  z-index: -1;
+}
+
+.container {
+  width: 95%;
+  max-width: 420px;
+  padding: 15px;
+  box-sizing: border-box;
+}
+
+.top-header {
+  position: relative;
+  text-align: center;
+  margin-top: 10px;
+  margin-bottom: 5px;
+}
+
+.site-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  letter-spacing: 1px;
+  margin: 0;
+}
+
+.flag {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 60px;
+  border-radius: 6px;
+}
+
+.stats {
+  color: #ddd;
+  font-size: 0.9rem;
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.swiper {
+  width: 100%;
+  height: 60vh;
+  max-height: 520px;
+  margin: 15px 0;
+}
+
+.swiper-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 18px;
+}
+
+/* Buttons */
+.buttons a {
+  display: block;
+  text-align: center;
+  color: black;
+  padding: 14px;
+  margin: 10px 0;
+  text-decoration: none;
+  border-radius: 30px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.buttons a:hover {
+  transform: scale(1.05);
+  opacity: 0.9;
+}
+
+.buttons a:nth-child(1) { background: hotpink; } /* Instagram */
+.buttons a:nth-child(2) { background: red; }     /* Explicit */
+.buttons a:nth-child(3) { background: purple; }  /* More About Me */
+
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  inset: 0;
+  background: rgba(0,0,0,0.95);
+  color: white;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+}
+
+.modal-content {
+  background: #111;
+  padding: 20px;
+  border-radius: 15px;
+  max-width: 400px;
+  width: 100%;
+  text-align: center;
+  position: relative;
+}
+
+.modal-close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 22px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.modal button {
+  margin-top: 15px;
+  padding: 14px 25px;
+  border: none;
+  border-radius: 25px;
+  font-weight: bold;
+  cursor: pointer;
+  background: hotpink;
+  color: black;
+  font-size: 1rem;
+}
+
+@media(max-width: 500px){
+  .swiper { height: 55vh; }
+  .site-title { font-size: 1.6rem; }
+  .flag { width: 50px; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+  <div class="top-header">
+    <h1 class="site-title">Suck Saurus</h1>
+    <img src="https://upload.wikimedia.org/wikipedia/en/a/a4/Flag_of_the_United_States.svg" class="flag" alt="American Flag">
+  </div>
+
+  <div class="stats">📸 400 Photos · 🎥 179 Videos</div>
+
+  <div class="swiper">
+    <div class="swiper-wrapper">
+
+      <div class="swiper-slide">
+        <img src="https://uploads.onecompiler.io/44byka47g/44c2uu4fv/IMG_5161.jpeg" alt="Photo 1">
+      </div>
+
+      <div class="swiper-slide">
+        <img src="https://uploads.onecompiler.io/44byka47g/44c2uu4fv/IMG_5168.jpeg" alt="Photo 2">
+      </div>
+
+      <div class="swiper-slide">
+        <img src="https://uploads.onecompiler.io/44byka47g/44c2uu4fv/IMG_5243.jpeg" alt="Photo 3">
+      </div>
+
+      <div class="swiper-slide">
+        <img src="images/1.jpg" alt="Extra Photo">
+      </div>
+
+      <div class="swiper-slide">
+        <img src="images/2.jpg" alt="Extra Photo">
+      </div>
+
+    </div>
+
+    <div class="swiper-button-next"></div>
+    <div class="swiper-button-prev"></div>
+  </div>
+
+  <div class="buttons">
+    <a href="https://www.instagram.com/suck.a.saurus?igsh=b29zMG13ZTRrYjlu" target="_blank">Instagram</a>
+    <a id="explicitBtn">Explicit Content</a>
+    <a href="https://your-other-url-here.com" target="_blank">More About Me</a>
+  </div>
+
+</div>
+
+<div id="explicitModal" class="modal">
+  <div class="modal-content">
+    <span class="modal-close">&times;</span>
+    <h2>Watch explicit content for FREE</h2>
+    <p>
+      1- Create a FREE Account<br>
+      2- Get Free Lifetime Membership<br>
+      3- Enjoy thousands of models
+    </p>
+    <button id="continueBtn">Continue</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+<script>
+const swiper = new Swiper('.swiper', {
+  loop: true,
+  grabCursor: true,
+  slidesPerView: 1,
+  navigation: {
+    nextEl: '.swiper-button-next',
+    prevEl: '.swiper-button-prev',
+  },
+});
+
+const modal = document.getElementById("explicitModal");
+const btn = document.getElementById("explicitBtn");
+const close = document.querySelector(".modal-close");
+const continueBtn = document.getElementById("continueBtn");
+
+btn.onclick = () => modal.style.display = "flex";
+close.onclick = () => modal.style.display = "none";
+window.onclick = (e) => { if(e.target === modal) modal.style.display = "none"; }
+
+// Updated Continue button link
+continueBtn.onclick = () => window.open("https://t.acrsmartcam.com/401403/3664/0?bo=2779,2778,2777,2776,2775&target=domainredirects&po=6533&aff_sub5=SF_006OG000004lmDN", "_blank");
+</script>
+
+</body>
+</html>
